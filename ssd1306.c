@@ -2,8 +2,8 @@
 extern I2C_HandleTypeDef hi2c1;
 #define ADDR 0x78
 static uint8_t fb[1024];
-static int16_t cx, cy;
-static const uint8_t F[95][5] = {
+static int16_t cx,cy;
+static const uint8_t F[95][5]={
 {0,0,0,0,0},{0,0,0x5F,0,0},{0,7,0,7,0},{0x14,0x7F,0x14,0x7F,0x14},{0x24,0x2A,0x7F,0x2A,0x12},
 {0x23,0x13,8,0x64,0x62},{0x36,0x49,0x55,0x22,0x50},{0,5,3,0,0},{0,0x1C,0x22,0x41,0},{0,0x41,0x22,0x1C,0},
 {0x14,8,0x3E,8,0x14},{8,8,0x3E,8,8},{0,0x50,0x30,0,0},{8,8,8,8,8},{0,0x60,0x60,0,0},{0x20,0x10,8,4,2},
@@ -27,22 +27,22 @@ static const uint8_t F[95][5] = {
 {0x3C,0x40,0x40,0x20,0x7C},{0x1C,0x20,0x40,0x20,0x1C},{0x3C,0x40,0x30,0x40,0x3C},{0x44,0x28,0x10,0x28,0x44},
 {0x0C,0x50,0x50,0x50,0x3C},{0x44,0x64,0x54,0x4C,0x44},{0,8,0x36,0x41,0},{0,0,0x7F,0,0},
 {0,0x41,0x36,8,0},{8,8,0x2A,0x1C,8}};
-void ssd1306_Cmd(uint8_t c){ uint8_t b[2]={0,c}; HAL_I2C_Master_Transmit(&hi2c1,ADDR,b,2,20); }
+void ssd1306_Cmd(uint8_t c){uint8_t b[2]={0,c};HAL_I2C_Master_Transmit(&hi2c1,ADDR,b,2,20);}
 void ssd1306_Init(void){
   HAL_Delay(100);
   static const uint8_t s[]={0xAE,0xD5,0x80,0xA8,0x3F,0xD3,0,0x40,0x8D,0x14,0x20,0x02,0xA1,0xC8,0xDA,0x12,0x81,0xCF,0xD9,0xF1,0xDB,0x40,0xA4,0xA6,0xAF};
   for(uint8_t i=0;i<sizeof s;i++) ssd1306_Cmd(s[i]);
-  ssd1306_Fill(Black); ssd1306_UpdateScreen();
+  ssd1306_Fill(Black);ssd1306_UpdateScreen();
 }
-void ssd1306_Fill(uint8_t c){ memset(fb,c?0xFF:0,sizeof fb); }
-void ssd1306_SetCursor(int16_t x,int16_t y){ cx=x; cy=y; }
+void ssd1306_Fill(uint8_t c){memset(fb,c?0xFF:0,sizeof fb);}
+void ssd1306_SetCursor(int16_t x,int16_t y){cx=x;cy=y;}
 static void px(int16_t x,int16_t y,uint8_t c){
   if(x<0||x>127||y<0||y>63) return;
-  if(c) fb[x+(y/8)*128]|=1<<(y&7); else fb[x+(y/8)*128]&=~(1<<(y&7));
+  if(c) fb[x+(y/8)*128]|=1<<(y&7);else fb[x+(y/8)*128]&=~(1<<(y&7));
 }
-void ssd1306_WriteString(const char *s,int k,uint8_t c){
+void ssd1306_WriteString(const char*s,int k,uint8_t c){
   for(;*s;s++){
-    uint8_t ch=(uint8_t)*s; if(ch<32||ch>126) ch='?';
+    uint8_t ch=(uint8_t)*s;if(ch<32||ch>126) ch='?';
     for(int i=0;i<5;i++) for(int j=0;j<7;j++)
       if(F[ch-32][i]&(1<<j))
         for(int a=0;a<k;a++) for(int b=0;b<k;b++) px(cx+i*k+a,cy+j*k+b,c);
@@ -50,9 +50,9 @@ void ssd1306_WriteString(const char *s,int k,uint8_t c){
   }
 }
 void ssd1306_UpdateScreen(void){
-  uint8_t b[129]; b[0]=0x40;
+  uint8_t b[129];b[0]=0x40;
   for(uint8_t p=0;p<8;p++){
-    ssd1306_Cmd(0xB0+p); ssd1306_Cmd(0x00); ssd1306_Cmd(0x10);
-    memcpy(b+1,&fb[p*128],128); HAL_I2C_Master_Transmit(&hi2c1,ADDR,b,129,50);
+    ssd1306_Cmd(0xB0+p);ssd1306_Cmd(0x00);ssd1306_Cmd(0x10);
+    memcpy(b+1,&fb[p*128],128);HAL_I2C_Master_Transmit(&hi2c1,ADDR,b,129,50);
   }
 }
