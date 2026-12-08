@@ -1,3 +1,4 @@
+/* AI assistance: Claude (Anthropic) helped draft this code. */
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -91,7 +92,7 @@ static void app_loop(void)
 		f_rx2=0;
 		char *p=line2;
 		p[strcspn(p,"\r\n")]=0;
-		if(p[0]=='F'){
+		if(p[0]=='F'&&!p[1]){
 			fault=1;
 		}
 #if FEAT_8
@@ -100,7 +101,7 @@ static void app_loop(void)
 			if(ms<1.0f) ms=1.0f;
 			if(ms>100.0f) ms=100.0f;
 			data.f=ms;
-			__HAL_TIM_SET_AUTORELOAD(&htim7,(uint32_t)ms-1);
+			__HAL_TIM_SET_AUTORELOAD(&htim7,(uint32_t)(ms*10.0f)-1);
 			__HAL_TIM_SET_COUNTER(&htim7,0);
 		}
 #endif

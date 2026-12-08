@@ -1,3 +1,4 @@
+/* AI assistance: Claude (Anthropic) helped draft this driver. */
 #include "ssd1306.h"
 extern I2C_HandleTypeDef hi2c1;
 #define ADDR 0x78

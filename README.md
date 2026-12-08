@@ -16,6 +16,10 @@ STM32L496ZG firmware for the GUI Firmware Design Test. Built with STM32CubeMX (C
 - Clock: HSI through the PLL to 60 MHz.
 - `FEAT_1` to `FEAT_8` in `Core/Inc/main_user_code.h` compile out functions 1 to 8.
 
+## AI assistance
+
+Claude (Anthropic) was used to draft the application code (`main_user_code.h`), the SSD1306 driver, and to review the peripheral configuration.
+
 ## Build
 
     cmake --preset Debug && cmake --build --preset Debug
