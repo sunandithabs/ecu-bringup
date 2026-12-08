@@ -19,3 +19,7 @@ STM32L496ZG firmware for the GUI Firmware Design Test. Built with STM32CubeMX (C
 ## Build
 
     cmake --preset Debug && cmake --build --preset Debug
+
+## Pinout
+
+![pinout](docs/pinout.png)
