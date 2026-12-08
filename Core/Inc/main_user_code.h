@@ -12,7 +12,7 @@
 #define FEAT_8 1
 typedef enum {ST_HELLO,ST_WELCOME} state_t;
 typedef struct { uint16_t adc; char u1[16]; float f; } AppData_t;
-extern TIM_HandleTypeDef htim6,htim7;
+extern TIM_HandleTypeDef htim2,htim6,htim7;
 extern UART_HandleTypeDef huart1,huart2;
 extern ADC_HandleTypeDef hadc1;
 extern DAC_HandleTypeDef hdac1;
@@ -44,6 +44,7 @@ static void app_init(void)
 	ssd1306_Init();
 	draw();
 	HAL_TIM_Base_Start_IT(&htim6);
+	HAL_TIM_Base_Start(&htim2);
 #if FEAT_5
 	HAL_ADC_Start_DMA(&hadc1,(uint32_t*)adc_buf,1);
 	HAL_DAC_Start_DMA(&hdac1,DAC_CHANNEL_1,(uint32_t*)dac_buf,4,DAC_ALIGN_12B_R);
