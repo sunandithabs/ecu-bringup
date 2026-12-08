@@ -23,7 +23,3 @@ STM32L496ZG firmware for the GUI Firmware Design Test. Built with STM32CubeMX (C
 ## Pinout
 
 ![pinout](docs/pinout.png)
-
-## Pinout
-
-![pinout](docs/pinout.png)
